@@ -1,101 +1,101 @@
-# DogBreedersHub - Портал Питомников Собак
+# DogBreedersHub - Dog Kennel Portal
 
-## Описание проекта
+## Project Description
 
-DogBreedersHub - это полнофункциональный веб-сайт для поиска и покупки щенков от проверенных питомников. Сайт создан на основе прототипов и включает в себя:
+DogBreedersHub is a full-featured website for finding and buying puppies from verified kennels. The site is built based on prototypes and includes:
 
-- **Главная страница** с поиском питомников по странам, породам и классам
-- **Профили питомников** с информацией о заводчиках и их собаках
-- **Детальные страницы щенков** с родословной и медицинской информацией
-- **Система аутентификации** с ролями: пользователь, владелец питомника, модератор
-- **Личные кабинеты** для разных типов пользователей
+- **Home Page** with kennel search by country, breed, and class
+- **Kennel Profiles** with information about breeders and their dogs
+- **Detailed Puppy Pages** with pedigree and medical information
+- **Authentication System** with roles: user, kennel owner, moderator
+- **Personal Dashboards** for different user types
 
-## Структура сайта
+## Site Structure
 
 ```
 DogBreedersHub/
-├── index.html                 # Главная страница
+├── index.html                 # Home Page
 ├── accounts/
-│   ├── login.html            # Страница входа
-│   └── register.html         # Регистрация питомника
+│   ├── login.html            # Login Page
+│   └── register.html         # Kennel Registration
 ├── kennels/
-│   └── kennel-1.html         # Профиль Kennel Alpha
+│   └── kennel-1.html         # Kennel Alpha Profile
 ├── puppies/
-│   └── puppy-1.html          # Страница щенка Макс
+│   └── puppy-1.html          # Puppy Max Page
 └── dashboards/
-    ├── user-dashboard.html       # Кабинет пользователя
-    ├── owner-dashboard.html      # Кабинет владельца
-    └── moderator-dashboard.html  # Панель модератора
+    ├── user-dashboard.html       # User Dashboard
+    ├── owner-dashboard.html      # Owner Dashboard
+    └── moderator-dashboard.html  # Moderator Panel
 ```
 
-## Запуск сайта
+## Running the Site
 
-### Локальный сервер (рекомендуется)
+### Local Server (Recommended)
 
-1. Убедитесь, что у вас установлен Python
-2. Откройте командную строку в папке проекта
-3. Запустите сервер:
+1. Ensure you have Python installed
+2. Open a command prompt in the project folder
+3. Start the server:
    ```bash
    python -m http.server 8000
    ```
-4. Откройте браузер и перейдите по адресу: `http://localhost:8000`
+4. Open your browser and go to: `http://localhost:8000`
 
-### Прямое открытие файлов
+### Direct File Opening
 
-Вы можете открывать HTML-файлы напрямую в браузере, но некоторые функции (навигация) могут работать некорректно.
+You can open HTML files directly in your browser, but some features (navigation) may not work correctly.
 
-## Функциональность
+## Functionality
 
-### Для посетителей:
-- Поиск питомников по фильтрам
-- Просмотр профилей питомников
-- Просмотр информации о щенках
-- Регистрация и вход в систему
+### For Visitors:
+- Search kennels using filters
+- View kennel profiles
+- View puppy information
+- Registration and login
 
-### Для владельцев питомников:
-- Управление профилем питомника
-- Добавление новых щенков
-- Просмотр статистики
-- Общение с покупателями
+### For Kennel Owners:
+- Manage kennel profile
+- Add new puppies
+- View statistics
+- Communicate with buyers
 
-### Для модераторов:
-- Проверка новых питомников
-- Рассмотрение жалоб
-- Управление контентом
-- Просмотр статистики платформы
+### For Moderators:
+- Verify new kennels
+- Review complaints
+- Content management
+- View platform statistics
 
-## Технологии
+## Technologies
 
-- **HTML5** - структура страниц
-- **CSS3** - стилизация и адаптивный дизайн
-- **Vanilla JavaScript** - интерактивность и логика
+- **HTML5** - page structure
+- **CSS3** - styling and responsive design
+- **Vanilla JavaScript** - interactivity and logic
 
-## Особенности
+## Features
 
-- Полностью адаптивный дизайн
-- Современный интерфейс с плавными анимациями
-- Моковые данные для демонстрации функциональности
-- Локальная система аутентификации (демо)
-- Модальные окна для просмотра дополнительной информации
+- Fully responsive design
+- Modern interface with smooth animations
+- Mock data for demonstrating functionality
+- Local authentication system (demo)
+- Modal windows for additional information
 
-## Демо-аккаунты
+## Demo Accounts
 
-### Вход в систему:
-- **Пользователь**: maria@example.com (роль: пользователь)
-- **Владелец**: owner@kennelalpha.de (роль: владелец)
-- **Модератор**: moderator@dogbreedershub.ru (роль: модератор)
+### Login:
+- **User**: maria@example.com (role: user)
+- **Owner**: owner@kennelalpha.de (role: owner)
+- **Moderator**: moderator@dogbreedershub.ru (role: moderator)
 
-Пароль для всех аккаунтов: любой (демо)
+Password for all accounts: any (demo)
 
-## Разработка
+## Development
 
-Проект создан на основе предоставленных прототипов с добавлением:
-- Навигации между страницами
-- Адаптивного дизайна
-- Интерактивных элементов
-- Системы аутентификации
-- Дополнительных страниц и функциональности
+The project was created based on the provided prototypes with the addition of:
+- Navigation between pages
+- Responsive design
+- Interactive elements
+- Authentication system
+- Additional pages and functionality
 
-## Автор
+## Author
 
-Создано с использованием GitHub Copilot
+Created using GitHub Copilot

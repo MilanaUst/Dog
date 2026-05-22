@@ -1,52 +1,52 @@
-# Документация по тестированию проекта "Портал Питомников Собак"
+# Testing Documentation for "Dog Kennel Portal" Project
 
-## Обзор
-Тестирование проекта сосредоточено на серверной части (backend) и использует современные инструменты для обеспечения качества кода и корректности работы API.
+## Overview
+Project testing focuses on the backend and utilizes modern tools to ensure code quality and API correctness.
 
-## Стек технологий
-- **Jest**: Основной фреймворк для запуска тестов и написания утверждений (assertions).
-- **Supertest**: Библиотека для тестирования HTTP-запросов к API.
-- **mongodb-memory-server**: Временная база данных MongoDB в оперативной памяти, что гарантирует изоляцию тестов и отсутствие влияния на основную БД.
+## Technology Stack
+- **Jest**: The primary framework for running tests and writing assertions.
+- **Supertest**: A library for testing HTTP requests to the API.
+- **mongodb-memory-server**: A temporary in-memory MongoDB database, ensuring test isolation and no impact on the main database.
 
-## Структура тестов
-Все тесты расположены в директории `backend/tests/`.
+## Test Structure
+All tests are located in the `backend/tests/` directory.
 
-### 1. Аутентификация (`auth.test.js`)
-Проверяет основные механизмы безопасности и управления пользователями:
-- **Health Check**: Проверка доступности API.
-- **Регистрация**: Успешное создание нового пользователя и предотвращение дублирования email.
-- **Авторизация**: Вход в систему с проверкой правильности пароля и выдачей JWT токена.
+### 1. Authentication (`auth.test.js`)
+Verifies core security and user management mechanisms:
+- **Health Check**: Checking API availability.
+- **Registration**: Successful creation of a new user and preventing duplicate emails.
+- **Authorization**: System login with password verification and JWT token issuance.
 
-### 2. Питомники (`kennels.test.js`)
-Тестирует логику управления питомниками:
-- **Создание**: Доступно только пользователям с ролью `owner`. Обычные пользователи получают ошибку 403.
-- **Отображение**: По умолчанию возвращаются только одобренные (`approved`) питомники.
+### 2. Kennels (`kennels.test.js`)
+Tests kennel management logic:
+- **Creation**: Available only to users with the `owner` role. Regular users receive a 403 error.
+- **Display**: By default, only approved kennels are returned.
 
-### 3. Щенки (`puppies.test.js`)
-Проверяет жизненный цикл объявлений о щенках:
-- **CRUD операции**: Создание, обновление и удаление щенков владельцем питомника.
-- **Безопасность**: Запрет на редактирование или удаление данных щенков пользователями, не являющимися владельцами соответствующего питомника.
-- **Фильтрация**: Поиск щенков по породе.
+### 3. Puppies (`puppies.test.js`)
+Verifies the lifecycle of puppy advertisements:
+- **CRUD Operations**: Creation, updating, and deletion of puppies by the kennel owner.
+- **Security**: Prohibition of editing or deleting puppy data by users who are not owners of the corresponding kennel.
+- **Filtering**: Searching for puppies by breed.
 
-### 4. Отзывы (`reviews.test.js`)
-Тестирует систему рейтингов:
-- **Оставление отзыва**: Авторизованные пользователи могут оставлять отзывы питомникам.
-- **Рейтинг**: Автоматический пересчет среднего рейтинга питомника при добавлении нового отзыва.
-- **Получение данных**: Просмотр всех отзывов конкретного питомника.
+### 4. Reviews (`reviews.test.js`)
+Tests the rating system:
+- **Leaving a Review**: Authorized users can leave reviews for kennels.
+- **Rating**: Automatic recalculation of the kennel's average rating when a new review is added.
+- **Data Retrieval**: Viewing all reviews for a specific kennel.
 
 ### 5. Middleware (`middleware.test.js`)
-Юнит-тесты для промежуточных обработчиков:
-- **authMiddleware**: Проверка наличия и валидности JWT токена.
-- **roleMiddleware**: Разграничение прав доступа на основе ролей пользователей (user, owner, moderator, admin).
+Unit tests for middleware handlers:
+- **authMiddleware**: Checking for the presence and validity of the JWT token.
+- **roleMiddleware**: Access control based on user roles (user, owner, moderator, admin).
 
-## Запуск тестов
-Для запуска всех тестов необходимо выполнить команду в директории `backend`:
+## Running Tests
+To run all tests, execute the command in the `backend` directory:
 
 ```bash
 npm test
 ```
 
-Команда использует флаг `--runInBand`, чтобы тесты выполнялись последовательно, что важно при работе с базой данных в памяти.
+The command uses the `--runInBand` flag to ensure tests run sequentially, which is important when working with an in-memory database.
 
-## Покрытие (Coverage)
-Проект настроен на генерацию отчетов о покрытии кода тестами. Результаты можно найти в директории `backend/coverage/`.
+## Coverage
+The project is configured to generate code coverage reports. Results can be found in the `backend/coverage/` directory.
