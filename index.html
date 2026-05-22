@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DogBreedersHub - Портал Питомников Собак</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4714d;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .logo-emoji {
+            font-size: 2rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #d4714d;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #d4714d;
+            border: 2px solid #d4714d;
+        }
+
+        .btn-login:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        .btn-register {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        .btn-register:hover {
+            background-color: #c25a3f;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #d4714d 0%, #e89070 100%);
+            color: #fff;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            background-color: rgba(255,255,255,0.15);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .search-box select,
+        .search-box input {
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .search-box button {
+            padding: 0.8rem 1.5rem;
+            background-color: #fff;
+            color: #d4714d;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* FILTERS */
+        .filters {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .filter-chip {
+            background-color: #e8e8e8;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .filter-chip:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        /* KENNELS GRID */
+        .kennels-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .kennels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .kennel-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .kennel-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .kennel-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .kennel-info {
+            padding: 1.5rem;
+        }
+
+        .kennel-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .kennel-location {
+            color: #666;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .kennel-rating {
+            color: #ffa500;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .kennel-breeds {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            max-height: 2.4rem;
+            overflow: hidden;
+        }
+
+        .kennel-phone {
+            color: #d4714d;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .kennel-details-link {
+            display: inline-block;
+            color: #d4714d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .kennel-details-link:hover {
+            color: #c25a3f;
+            text-decoration: underline;
+        }
+
+        /* PAGINATION */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .pagination button {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #d4714d;
+            background-color: #fff;
+            color: #d4714d;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .pagination button:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        .pagination span {
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #d4714d;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #e89070;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box select,
+            .search-box input {
+                width: 100%;
+            }
+
+            .kennels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                justify-content: center;
+            }
+        }
+
+        /* ADDITIONAL STYLES */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #d4714d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='index.html'">
+                <span class="logo-emoji">🐾</span>
+                <span>DogBreedersHub</span>
+            </div>
+            <nav>
+                <a href="#home">Главная</a>
+                <a href="#catalog">Каталог</a>
+                <a href="#about">О сайте</a>
+                <div class="auth-buttons">
+                    <button class="btn btn-login" onclick="goToLogin()">Вход</button>
+                    <button class="btn btn-register" onclick="goToRegister()">Регистрация</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <h1>🐕 Найдите своего идеального щенка</h1>
+            <p>Исследуйте лучшие питомники собак со всего мира</p>
+            <div class="search-box">
+                <select id="country">
+                    <option value="">Страна ▼</option>
+                    <option value="de">🇩🇪 Германия</option>
+                    <option value="ru">🇷🇺 Россия</option>
+                    <option value="fr">🇫🇷 Франция</option>
+                    <option value="se">🇸🇪 Швеция</option>
+                    <option value="it">🇮🇹 Италия</option>
+                    <option value="pl">🇵🇱 Польша</option>
+                </select>
+                <select id="breed">
+                    <option value="">Порода ▼</option>
+                    <option value="Овчарка немецкая">Овчарка немецкая</option>
+                    <option value="Лабрадор">Лабрадор</option>
+                    <option value="Бульдог">Бульдог</option>
+                    <option value="Такса">Такса</option>
+                    <option value="Чихуахуа">Чихуахуа</option>
+                    <option value="Спаниель">Спаниель</option>
+                </select>
+                <select id="classFilter">
+                    <option value="">Класс ▼</option>
+                    <option value="Рабочая">Рабочая</option>
+                    <option value="Шоу">Шоу</option>
+                    <option value="Домашняя">Домашняя</option>
+                </select>
+                <select id="rating">
+                    <option value="">Рейтинг ▼</option>
+                    <option value="5">5 и выше</option>
+                    <option value="4.5">4.5 и выше</option>
+                    <option value="4">4 и выше</option>
+                </select>
+                <button onclick="search()">🔍 Поиск</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILTERS -->
+    <section class="filters">
+        <span class="filter-label">Фильтры:</span>
+        <span class="filter-chip">Страна</span>
+        <span class="filter-chip">Порода</span>
+        <span class="filter-chip">Класс</span>
+        <span class="filter-chip">Рейтинг</span>
+    </section>
+
+    <!-- KENNELS GRID -->
+    <section id="catalog" class="kennels-section">
+        <div class="section-title">Популярные питомники</div>
+        <div class="kennels-grid" id="kennels-grid">
+            <!-- Динамически заполняется JavaScript -->
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="filters" style="margin-top: 2rem;">
+        <h2 style="font-size: 1.5rem; font-weight: 700; color: #333; margin-bottom: 1rem;">О сайте</h2>
+        <p style="max-width: 900px; color: #555; line-height: 1.8;">
+            DogBreedersHub — это портал для поиска питомников собак, предоставляющий удобный каталог, поиск по регионам и породам,
+            а также детальные страницы питомников и щенков. Цель сайта — помочь будущим владельцам найти проверенный питомник и получить
+            всю необходимую информацию о здоровье, родословной и доступности щенков.
+        </p>
+    </section>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+        <button onclick="previousPage()">← Назад</button>
+        <span id="page-info">Страница 1 из 5</span>
+        <button onclick="nextPage()">Далее →</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">© 2026</a>
+            <a href="#">Контакты</a>
+            <a href="#">Политика конфиденциальности</a>
+            <a href="#">FAQ</a>
+        </div>
+        <p>DogBreedersHub - Портал питомников собак</p>
+    </footer>
+
+    <script src="api-helper.js"></script>
+    <script>
+        const countryNameMap = {
+            de: 'Germany',
+            ru: 'Russia',
+            fr: 'France',
+            se: 'Sweden',
+            it: 'Italy',
+            pl: 'Poland',
+            at: 'Austria',
+            ch: 'Switzerland'
+        };
+
+        const countryLabelMap = {
+            de: 'Германия',
+            ru: 'Россия',
+            fr: 'Франция',
+            se: 'Швеция',
+            it: 'Италия',
+            pl: 'Польша',
+            at: 'Австрия',
+            ch: 'Швейцария'
+        };
+
+        const countryFlagMap = {
+            de: '🇩🇪',
+            ru: '🇷🇺',
+            fr: '🇫🇷',
+            se: '🇸🇪',
+            it: '🇮🇹',
+            pl: '🇵🇱',
+            at: '🇦🇹',
+            ch: '🇨🇭'
+        };
+
+        let currentPage = 1;
+        const itemsPerPage = 6;
+        let currentKennels = [];
+
+        function renderKennels(data = currentKennels) {
+            currentKennels = Array.isArray(data) ? data : [];
+            const grid = document.getElementById('kennels-grid');
+
+            if (currentKennels.length === 0) {
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <p>Питомники не найдены. Попробуйте изменить фильтры.</p>
+                    </div>
+                `;
+                updatePaginationInfo(currentKennels);
+                return;
+            }
+
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageData = currentKennels.slice(start, end);
+
+            grid.innerHTML = pageData.map(kennel => {
+                const countryCode = kennel.location?.country || '';
+                const countryFlag = countryFlagMap[countryCode] || '🌍';
+                const countryName = countryLabelMap[countryCode] || kennel.location?.country || '—';
+                const breeds = Array.isArray(kennel.breeds) ? kennel.breeds.join(', ') : '—';
+                const rating = typeof kennel.rating === 'number' ? kennel.rating : 0;
+                const phone = kennel.contact?.phone || '—';
+
+                return `
+                    <div class="kennel-card" onclick="goToKennel('${kennel._id}')">
+                        <div class="kennel-image">🐕</div>
+                        <div class="kennel-info">
+                            <div class="kennel-name">${kennel.name}</div>
+                            <div class="kennel-location">
+                                ${countryFlag} ${countryName}
+                            </div>
+                            <div class="kennel-rating">
+                                ${getStars(rating)} ${rating.toFixed(1)}
+                            </div>
+                            <div class="kennel-breeds">
+                                ${breeds}
+                            </div>
+                            <div class="kennel-phone">${phone}</div>
+                            <a href="#" class="kennel-details-link" onclick="goToKennel('${kennel._id}'); return false;">Подробнее →</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updatePaginationInfo(currentKennels);
+        }
+
+        function updatePaginationInfo(data = currentKennels) {
+            const totalPages = Math.max(1, Math.ceil(data.length / itemsPerPage));
+            document.getElementById('page-info').textContent = `Страница ${currentPage} из ${totalPages}`;
+        }
+
+        async function loadKennels(filters = {}) {
+            try {
+                currentPage = 1;
+                const data = await kennelsAPI.getAll(filters);
+                renderKennels(Array.isArray(data) ? data : []);
+            } catch (error) {
+                const grid = document.getElementById('kennels-grid');
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <p>Ошибка загрузки питомников: ${error.message}</p>
+                    </div>
+                `;
+                currentKennels = [];
+                updatePaginationInfo(currentKennels);
+            }
+        }
+
+        async function search() {
+            const country = document.getElementById('country').value;
+            const breed = document.getElementById('breed').value;
+            const classFilter = document.getElementById('classFilter').value;
+            const rating = parseFloat(document.getElementById('rating').value);
+
+            const filters = {};
+            if (country) filters.country = country;
+            if (breed) filters.breed = breed;
+
+            try {
+                const data = await kennelsAPI.getAll(filters);
+                let filtered = Array.isArray(data) ? data : [];
+
+                if (classFilter) {
+                    filtered = filtered.filter(k => Array.isArray(k.classes) && k.classes.includes(classFilter));
+                }
+                if (!isNaN(rating)) {
+                    filtered = filtered.filter(k => k.rating >= rating);
+                }
+
+                currentPage = 1;
+                renderKennels(filtered);
+            } catch (error) {
+                const grid = document.getElementById('kennels-grid');
+                grid.innerHTML = `
+                    <div class="no-results">
+                        <p>Ошибка поиска питомников: ${error.message}</p>
+                    </div>
+                `;
+                currentKennels = [];
+                updatePaginationInfo(currentKennels);
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(currentKennels.length / itemsPerPage);
+            if (currentPage < totalPages) {
+                currentPage++;
+                renderKennels(currentKennels);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                renderKennels(currentKennels);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goToKennel(id) {
+            window.location.href = `kennels/kennel-1.html?id=${id}`;
+        }
+
+        function goToLogin() {
+            window.location.href = 'accounts/login.html';
+        }
+
+        function goToRegister() {
+            window.location.href = 'accounts/register.html';
+        }
+
+        loadKennels();
+    </script>
+</body>
+</html>

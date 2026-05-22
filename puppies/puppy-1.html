@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Щенок — DogBreedersHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4714d;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .back-button {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #d4714d;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+
+        /* MAIN GRID */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* IMAGES SECTION */
+        .images-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: rgba(255,255,255,0.3);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .thumbnail {
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* DETAILS SECTION */
+        .details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .puppy-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .puppy-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .puppy-class {
+            background-color: #e89070;
+            color: #fff;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .puppy-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #d4714d;
+            margin: 0.5rem 0;
+        }
+
+        .puppy-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .meta-label {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .puppy-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #c25a3f;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e8e8e8;
+        }
+
+        /* INFO CARDS */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .status-available {
+            color: #4caf50;
+            font-weight: 700;
+        }
+
+        .status-reserved {
+            color: #ff9800;
+            font-weight: 700;
+        }
+
+        /* PEDIGREE SECTION */
+        .pedigree-section {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+
+        .pedigree-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .pedigree-tree {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .parent {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+
+        .parent.father {
+            border-color: #d4714d;
+        }
+
+        .parent.mother {
+            border-color: #e89070;
+        }
+
+        .parent-name {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .parent-details {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .connection-line {
+            height: 2px;
+            background-color: #d4714d;
+            position: relative;
+        }
+
+        .connection-line::after {
+            content: '♥';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #fff;
+            padding: 0 0.5rem;
+            color: #d4714d;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .thumbnail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .puppy-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .pedigree-tree {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .connection-line {
+                width: 2px;
+                height: 20px;
+                margin: 0 auto;
+            }
+
+            .connection-line::after {
+                top: 50%;
+                left: -8px;
+                transform: translateY(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="window.location.href='../index.html'">
+                🐾 DogBreedersHub
+            </div>
+            <button class="back-button" onclick="goBack()">← Назад</button>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <span onclick="window.location.href='../index.html'" style="cursor: pointer; color: #d4714d;">Главная</span>
+        <span> / </span>
+        <span id="puppyKennelLink" style="cursor: pointer; color: #d4714d;">Питомник</span>
+        <span> / </span>
+        <span id="puppyNameBreadcrumb">Щенок</span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <div class="main-grid">
+            <!-- IMAGES SECTION -->
+            <div class="images-section">
+                <div class="main-image">🐕</div>
+                <div class="thumbnail-grid">
+                    <div class="thumbnail">🐕</div>
+                    <div class="thumbnail">🐕</div>
+                    <div class="thumbnail">🐕</div>
+                    <div class="thumbnail">🐕</div>
+                </div>
+            </div>
+
+            <!-- DETAILS SECTION -->
+            <div class="details-section">
+                <div class="puppy-header">
+                    <h1 class="puppy-name" id="puppyName">Щенок</h1>
+                    <span class="puppy-class" id="puppyClassHeader">—</span>
+                </div>
+
+                <div class="puppy-price" id="puppyPrice">По запросу</div>
+
+                <div class="puppy-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Порода</span>
+                        <span class="meta-value" id="puppyBreed">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Пол</span>
+                        <span class="meta-value" id="puppyGender">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Дата рождения</span>
+                        <span class="meta-value" id="puppyDob">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Возраст</span>
+                        <span class="meta-value" id="puppyAge">—</span>
+                    </div>
+                </div>
+
+                <p class="puppy-description" id="puppyDescription">Информация о щенке загружается...</p>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary">💬 Написать владельцу</button>
+                    <button class="btn btn-secondary">❤️ Добавить в избранное</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- INFO CARDS -->
+        <div class="info-cards">
+            <div class="info-card">
+                <h3 class="card-title">📋 Основная информация</h3>
+                <div class="card-content">
+                    <div class="info-item">
+                        <span class="info-label">Статус</span>
+                        <span class="info-value status-available" id="puppyStatus">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Класс</span>
+                        <span class="info-value" id="puppyClassInfo">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Окрас</span>
+                        <span class="info-value" id="puppyCoat">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Вес</span>
+                        <span class="info-value" id="puppyWeight">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3 class="card-title">💉 Медицинская информация</h3>
+                <div class="card-content">
+                    <div class="info-item">
+                        <span class="info-label">Прививки</span>
+                        <span class="info-value" id="puppyVaccinations">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Дегельминтизация</span>
+                        <span class="info-value" id="puppyDeworming">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Чипирование</span>
+                        <span class="info-value" id="puppyChipped">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ветеринарный паспорт</span>
+                        <span class="info-value" id="puppyPassport">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3 class="card-title">🏆 Родословная</h3>
+                <div class="card-content">
+                    <div class="info-item">
+                        <span class="info-label">Отец</span>
+                        <span class="info-value" id="fatherName">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Мать</span>
+                        <span class="info-value" id="motherName">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Линия</span>
+                        <span class="info-value" id="puppyLine">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">FCI регистрация</span>
+                        <span class="info-value" id="puppyFci">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PEDIGREE SECTION -->
+        <div class="pedigree-section">
+            <h3 class="pedigree-title">🌳 Родословная</h3>
+            <div class="pedigree-tree">
+                <div class="parent father">
+                    <div class="parent-name">Чемпион Герман</div>
+                    <div class="parent-details">
+                        Отец Макса<br>
+                        Чемпион Германии 2023<br>
+                        Рабочий класс<br>
+                        Дата рождения: 15.03.2020
+                    </div>
+                </div>
+
+                <div class="parent mother">
+                    <div class="parent-name">Чемпионка Виктория</div>
+                    <div class="parent-details">
+                        Мать Макса<br>
+                        Чемпионка Европы 2022<br>
+                        Шоу класс<br>
+                        Дата рождения: 20.06.2021
+                    </div>
+                </div>
+            </div>
+            <div class="connection-line"></div>
+        </div>
+    </div>
+
+    <script src="../api-helper.js"></script>
+    <script>
+        const puppyId = new URLSearchParams(window.location.search).get('id');
+
+        const classNameMap = {
+            show: 'Шоу',
+            pet: 'Домашняя',
+            breeding: 'Племенная'
+        };
+
+        const genderNameMap = {
+            male: 'Мальчик',
+            female: 'Девочка'
+        };
+
+        function getAgeInMonths(dateString) {
+            if (!dateString) return 0;
+            const birth = new Date(dateString);
+            const now = new Date();
+            const years = now.getFullYear() - birth.getFullYear();
+            const months = now.getMonth() - birth.getMonth();
+            return years * 12 + months;
+        }
+
+        function formatAge(dateString) {
+            const months = getAgeInMonths(dateString);
+            if (!months) return '—';
+            if (months >= 24) {
+                const years = Math.floor(months / 12);
+                const suffix = years === 1 ? 'год' : years < 5 ? 'года' : 'лет';
+                return `${years} ${suffix}`;
+            }
+            return `${months} ${months === 1 ? 'месяц' : months < 5 ? 'месяца' : 'месяцев'}`;
+        }
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value || '—';
+        }
+
+        function getClassLabel(cls) {
+            return classNameMap[cls] || cls || '—';
+        }
+
+        function getGenderLabel(gender) {
+            return genderNameMap[gender] || gender || '—';
+        }
+
+        async function loadPuppy() {
+            if (!puppyId) {
+                showError('Идентификатор щенка не указан в URL.');
+                return;
+            }
+
+            try {
+                const puppy = await puppiesAPI.getById(puppyId);
+                const kennelId = puppy.kennel?._id || puppy.kennel;
+                const kennel = puppy.kennel && typeof puppy.kennel === 'object'
+                    ? puppy.kennel
+                    : kennelId
+                        ? await kennelsAPI.getById(kennelId)
+                        : null;
+                populatePuppy(puppy, kennel);
+            } catch (error) {
+                showError(error.message || 'Не удалось загрузить данные щенка.');
+            }
+        }
+
+        function populatePuppy(puppy, kennel) {
+            const breed = puppy.breed || '—';
+            const gender = getGenderLabel(puppy.gender);
+            const puppyClass = getClassLabel(puppy.class);
+            const age = formatAge(puppy.dateOfBirth);
+            const dob = puppy.dateOfBirth ? new Date(puppy.dateOfBirth).toLocaleDateString('ru-RU') : '—';
+
+            document.title = `${puppy.name || 'Щенок'} — DogBreedersHub`;
+            setText('puppyName', puppy.name);
+            setText('puppyNameBreadcrumb', puppy.name);
+            setText('puppyClassHeader', puppyClass);
+            setText('puppyPrice', puppy.price ? `€${puppy.price}` : 'По запросу');
+            setText('puppyBreed', breed);
+            setText('puppyGender', gender);
+            setText('puppyDob', dob);
+            setText('puppyAge', age);
+            setText('puppyDescription', puppy.description || 'Описание отсутствует.');
+            setText('puppyStatus', puppy.status || 'Доступен');
+            setText('puppyClassInfo', puppyClass);
+            setText('puppyCoat', puppy.coatColor || puppy.color || '—');
+            setText('puppyWeight', puppy.weight ? `${puppy.weight} кг` : '—');
+            setText('puppyVaccinations', puppy.vaccinations || '—');
+            setText('puppyDeworming', puppy.deworming || '—');
+            setText('puppyChipped', puppy.chipped ? 'Да' : 'Нет');
+            setText('puppyPassport', puppy.passport ? 'Оформлен' : '—');
+            setText('fatherName', puppy.father || '—');
+            setText('motherName', puppy.mother || '—');
+            setText('puppyLine', puppy.line || '—');
+            setText('puppyFci', puppy.fciRegistration || '—');
+
+            const kennelLink = document.getElementById('puppyKennelLink');
+            if (kennel && kennel._id) {
+                kennelLink.textContent = kennel.name || 'Питомник';
+                kennelLink.onclick = () => window.location.href = `../kennels/kennel-1.html?id=${kennel._id}`;
+            } else {
+                kennelLink.textContent = puppy.kennelName || 'Питомник';
+                kennelLink.onclick = () => window.location.href = '../index.html';
+            }
+        }
+
+        function showError(message) {
+            const container = document.querySelector('.container');
+            if (container) {
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #333;"><p>${message}</p></div>`;
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        loadPuppy();
+    </script>
+</body>
+</html>

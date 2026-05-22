@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Питомник — DogBreedersHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4714d;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .back-button {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            color: #666;
+        }
+
+        .breadcrumb a {
+            color: #d4714d;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* MAIN CONTENT */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* KENNEL HEADER */
+        .kennel-header {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .kennel-banner {
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .kennel-info-box {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .kennel-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .kennel-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .kennel-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+        }
+
+        .rating-stars {
+            color: #ffa500;
+        }
+
+        .kennel-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .kennel-contact {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #d4714d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .contact-value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* BUTTONS */
+        .action-buttons {
+            padding: 1.5rem 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #c25a3f;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #d4714d;
+            border: 2px solid #d4714d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #d4714d;
+            color: #fff;
+        }
+
+        /* BREEDS SECTION */
+        .section {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid #eee;
+            color: #333;
+        }
+
+        .breeds-grid {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .breed-card {
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .breed-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .breed-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .breed-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .breed-count {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* PUPPIES MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: #fff;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 2rem;
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .close {
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #fff;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .puppies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .puppy-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .puppy-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .puppy-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #d4714d, #e89070);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .puppy-info {
+            padding: 1.5rem;
+        }
+
+        .puppy-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .puppy-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .puppy-class {
+            display: inline-block;
+            background-color: #e89070;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .view-puppy-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background-color: #d4714d;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .view-puppy-btn:hover {
+            background-color: #c25a3f;
+        }
+
+        /* ADULT DOGS MODAL */
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .dog-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #567b8e, #7a9fb0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .dog-info {
+            padding: 1.5rem;
+        }
+
+        .dog-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .dog-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* EMPTY STATE */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .kennel-info-box {
+                grid-template-columns: 1fr;
+            }
+
+            .kennel-title {
+                font-size: 1.5rem;
+            }
+
+            .breeds-grid,
+            .puppies-grid,
+            .dogs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                max-height: 95vh;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo" onclick="goHome()">
+                <span>🐾</span>
+                <span>DogBreedersHub</span>
+            </div>
+            <button class="back-button" onclick="goHome()">← Вернуться</button>
+        </div>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+        <span onclick="goHome()" style="cursor: pointer; color: #d4714d;">Главная</span>
+        <span> / </span>
+        <span id="breadcrumbKennelName">Kennel Alpha</span>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        <!-- KENNEL HEADER -->
+        <div class="kennel-header">
+            <div class="kennel-banner">🏠</div>
+            <div class="kennel-info-box">
+                <div class="kennel-details">
+                    <h1 class="kennel-title" id="kennelTitle">Питомник</h1>
+                    <div class="kennel-meta">
+                        <span class="meta-item" id="kennelCountry">—</span>
+                        <span class="meta-item" id="kennelCity">—</span>
+                    </div>
+                    <div class="kennel-meta">
+                        <span class="rating-stars" id="kennelRatingStars">⭐☆☆☆☆</span>
+                        <span class="meta-item" id="kennelReviewCount">0 отзывов</span>
+                    </div>
+                    <p class="kennel-description" id="kennelDescription">
+                        Описание питомника загружается из базы данных.
+                    </p>
+                </div>
+                <div class="kennel-contact">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-info">
+                            <span class="contact-label">Телефон</span>
+                            <span class="contact-value" id="contactPhone">—</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-info">
+                            <span class="contact-label">Email</span>
+                            <span class="contact-value" id="contactEmail">—</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-info">
+                            <span class="contact-label">Адрес</span>
+                            <span class="contact-value" id="contactAddress">—</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🌐</div>
+                        <div class="contact-info">
+                            <span class="contact-label">Сайт</span>
+                            <a class="contact-value" id="contactWebsite" href="#">Сайт будет обновлен</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="showPuppies()">
+                    🐕 Посмотреть щенков
+                </button>
+                <button class="btn btn-secondary" onclick="showAdultDogs()">
+                    👨‍👩‍👧‍👦 Собаки питомника
+                </button>
+                <button class="btn btn-secondary">
+                    📧 Написать владельцу
+                </button>
+                <button class="btn btn-secondary">
+                    ⭐ Оставить отзыв
+                </button>
+            </div>
+        </div>
+
+        <!-- BREEDS SECTION -->
+        <div class="section">
+            <h2 class="section-title">🦮 Породы</h2>
+            <div class="breeds-grid" id="breedsGrid">
+                <div class="empty-state" style="grid-column: 1/-1; text-align: left; color: #666;">
+                    Породы питомника загружаются из базы данных.
+                </div>
+            </div>
+        </div>
+
+        <!-- OWNER NOTES -->
+        <div class="section">
+            <h2 class="section-title">📝 От владельца</h2>
+            <div id="ownerNotes" style="padding: 2rem; color: #666; line-height: 1.8;">
+                <p>Описание питомника загружается из базы данных.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PUPPIES MODAL -->
+    <div id="puppiesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Щенки - <span id="breedName">Овчарка немецкая</span></h2>
+                <button class="close" onclick="closePuppiesModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="puppies-grid" id="puppiesGrid">
+                    <!-- Динамически заполняется JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADULT DOGS MODAL -->
+    <div id="dogsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Собаки питомника</h2>
+                <button class="close" onclick="closeDogsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="dogs-grid" id="dogsGrid">
+                    <!-- Динамически заполняется JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../api-helper.js"></script>
+    <script>
+        const kennelId = new URLSearchParams(window.location.search).get('id');
+        let kennelPuppies = [];
+        
+        const breedClassMap = {
+            show: 'Шоу',
+            pet: 'Домашняя',
+            breeding: 'Племенная'
+        };
+
+        const countryLabelMap = {
+            de: 'Германия',
+            ru: 'Россия',
+            fr: 'Франция',
+            se: 'Швеция',
+            it: 'Италия',
+            pl: 'Польша'
+        };
+
+        function getAgeInMonths(dateString) {
+            if (!dateString) return 0;
+            const birth = new Date(dateString);
+            const now = new Date();
+            const years = now.getFullYear() - birth.getFullYear();
+            const months = now.getMonth() - birth.getMonth();
+            return years * 12 + months;
+        }
+
+        function formatAge(dateString) {
+            if (!dateString) return '—';
+            const months = getAgeInMonths(dateString);
+            if (months >= 24) {
+                const years = Math.floor(months / 12);
+                return `${years} ${years === 1 ? 'год' : years < 5 ? 'года' : 'лет'}`;
+            }
+            return `${months} ${months === 1 ? 'месяц' : months < 5 ? 'месяца' : 'месяцев'}`;
+        }
+
+        function getStars(rating) {
+            const value = Math.round(rating || 0);
+            return '⭐'.repeat(value) + '☆'.repeat(5 - value);
+        }
+
+        async function loadKennel() {
+            if (!kennelId) {
+                showError('Идентификатор питомника не указан в URL.');
+                return;
+            }
+
+            try {
+                const kennel = await kennelsAPI.getById(kennelId);
+                kennelPuppies = await puppiesAPI.getAll({ kennelId });
+                renderKennel(kennel);
+            } catch (error) {
+                showError(error.message || 'Не удалось загрузить питомник.');
+            }
+        }
+
+        function showError(message) {
+            const container = document.querySelector('.container');
+            if (container) {
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #333;"><p>${message}</p></div>`;
+            }
+        }
+
+        function renderKennel(kennel) {
+            document.title = `${kennel.name} - DogBreedersHub`;
+            document.getElementById('kennelTitle').textContent = kennel.name;
+            document.getElementById('breadcrumbKennelName').textContent = kennel.name;
+            document.getElementById('kennelCountry').textContent = `${countryLabelMap[kennel.location?.country] || kennel.location?.country || '—'}`;
+            document.getElementById('kennelCity').textContent = kennel.location?.city || '—';
+            document.getElementById('kennelRatingStars').textContent = getStars(kennel.rating);
+            document.getElementById('kennelReviewCount').textContent = `${(kennel.rating || 0).toFixed(1)} (${kennel.reviewCount || 0} отзывов)`;
+            document.getElementById('kennelDescription').textContent = kennel.description || 'Описание питомника отсутствует.';
+            document.getElementById('contactPhone').textContent = kennel.contact?.phone || '—';
+            document.getElementById('contactEmail').textContent = kennel.contact?.email || '—';
+            document.getElementById('contactAddress').textContent = kennel.location?.address || '—';
+            const websiteEl = document.getElementById('contactWebsite');
+            if (kennel.contact?.website) {
+                websiteEl.textContent = kennel.contact.website.replace(/^https?:\/\//, '');
+                websiteEl.href = kennel.contact.website;
+            } else {
+                websiteEl.textContent = 'Сайт не указан';
+                websiteEl.href = '#';
+                websiteEl.removeAttribute('target');
+            }
+            renderBreeds(kennel.breeds || []);
+            document.getElementById('ownerNotes').innerHTML = `<p>${kennel.description || 'Описание питомника отсутствует.'}</p>`;
+        }
+
+        function renderBreeds(breeds) {
+            const grid = document.getElementById('breedsGrid');
+            if (!Array.isArray(breeds) || breeds.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1; text-align: left; color: #666;">
+                        Породы питомника не указаны.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = breeds.map(breed => {
+                const count = kennelPuppies.filter(p => p.breed === breed).length;
+                return `
+                    <div class="breed-card" onclick="showBreedPuppies('${breed}')">
+                        <div class="breed-icon">🦮</div>
+                        <div class="breed-name">${breed}</div>
+                        <div class="breed-count">${count} ${count === 1 ? 'щенок' : count < 5 ? 'щенка' : 'щенков'} в наличии</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showPuppies() {
+            const modal = document.getElementById('puppiesModal');
+            const grid = document.getElementById('puppiesGrid');
+            document.getElementById('breedName').textContent = 'Все щенки';
+
+            if (kennelPuppies.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🚫</div>
+                        <p>Щенки в этом питомнике пока не добавлены.</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = kennelPuppies.map(puppy => `
+                    <div class="puppy-card" onclick="viewPuppy('${puppy._id}')">
+                        <div class="puppy-image">🐕</div>
+                        <div class="puppy-info">
+                            <div class="puppy-name">${puppy.name}</div>
+                            <div class="puppy-details">
+                                <span>Возраст: ${formatAge(puppy.dateOfBirth)}</span>
+                                <span>Пол: ${puppy.gender === 'male' ? 'Мальчик' : 'Девочка'}</span>
+                                <span>Дата рождения: ${puppy.dateOfBirth ? new Date(puppy.dateOfBirth).toLocaleDateString('ru-RU') : '—'}</span>
+                            </div>
+                            <span class="puppy-class">${breedClassMap[puppy.class] || puppy.class || '—'}</span>
+                            <button class="view-puppy-btn">Подробнее</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function showBreedPuppies(breed) {
+            const modal = document.getElementById('puppiesModal');
+            const grid = document.getElementById('puppiesGrid');
+            document.getElementById('breedName').textContent = breed;
+
+            const breedPuppies = kennelPuppies.filter(p => p.breed === breed);
+
+            if (breedPuppies.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🚫</div>
+                        <p>Щенки этой породы временно недоступны</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = breedPuppies.map(puppy => `
+                    <div class="puppy-card" onclick="viewPuppy('${puppy._id}')">
+                        <div class="puppy-image">🐕</div>
+                        <div class="puppy-info">
+                            <div class="puppy-name">${puppy.name}</div>
+                            <div class="puppy-details">
+                                <span>Возраст: ${formatAge(puppy.dateOfBirth)}</span>
+                                <span>Пол: ${puppy.gender === 'male' ? 'Мальчик' : 'Девочка'}</span>
+                                <span>Дата рождения: ${puppy.dateOfBirth ? new Date(puppy.dateOfBirth).toLocaleDateString('ru-RU') : '—'}</span>
+                            </div>
+                            <span class="puppy-class">${breedClassMap[puppy.class] || puppy.class || '—'}</span>
+                            <button class="view-puppy-btn">Подробнее</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function showAdultDogs() {
+            const modal = document.getElementById('dogsModal');
+            const grid = document.getElementById('dogsGrid');
+            const adultDogs = kennelPuppies.filter(puppy => getAgeInMonths(puppy.dateOfBirth) >= 12);
+
+            if (adultDogs.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">🐾</div>
+                        <p>В этом питомнике нет взрослых собак в базе.</p>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML = adultDogs.map(dog => `
+                    <div class="dog-card">
+                        <div class="dog-image">🐕</div>
+                        <div class="dog-info">
+                            <div class="dog-name">${dog.name}</div>
+                            <div class="dog-details">
+                                <span>Порода: ${dog.breed}</span>
+                                <span>Возраст: ${formatAge(dog.dateOfBirth)}</span>
+                                <span>Пол: ${dog.gender === 'male' ? 'Мальчик' : 'Девочка'}</span>
+                                <span>Дата рождения: ${dog.dateOfBirth ? new Date(dog.dateOfBirth).toLocaleDateString('ru-RU') : '—'}</span>
+                                <span style="margin-top: 0.5rem;">Класс: <strong>${breedClassMap[dog.class] || dog.class || '—'}</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            modal.style.display = 'block';
+        }
+
+        function closePuppiesModal() {
+            document.getElementById('puppiesModal').style.display = 'none';
+        }
+
+        function closeDogsModal() {
+            document.getElementById('dogsModal').style.display = 'none';
+        }
+
+        function viewPuppy(puppyId) {
+            window.location.href = `../puppies/puppy-1.html?id=${puppyId}`;
+        }
+
+        function goHome() {
+            window.location.href = '../index.html';
+        }
+
+        window.onclick = function(event) {
+            const puppiesModal = document.getElementById('puppiesModal');
+            const dogsModal = document.getElementById('dogsModal');
+
+            if (event.target === puppiesModal) {
+                puppiesModal.style.display = 'none';
+            }
+            if (event.target === dogsModal) {
+                dogsModal.style.display = 'none';
+            }
+        };
+
+        loadKennel();
+    </script>
+</body>
+</html>
